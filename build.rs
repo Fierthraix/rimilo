@@ -5,7 +5,7 @@ use std::io::{BufWriter, Write};
 use std::path::Path;
 
 use phf_codegen::OrderedMap;
-use serde_yaml::{self, Value};
+use yaml_serde::{self, Value};
 
 fn main() {
     let vortara_dosierujo = Path::new("vortaro");
@@ -65,7 +65,7 @@ fn enmeti_el_jaml(dosiervojo: &Path, vortoparoj: &mut std::collections::BTreeMap
         }
 
         let dokumento = format!("{{{}}}", linio);
-        let valoro: Value = serde_yaml::from_str(&dokumento).unwrap_or_else(|eraro| {
+        let valoro: Value = yaml_serde::from_str(&dokumento).unwrap_or_else(|eraro| {
             panic!(
                 "Nevalida YAML-linio en {}:{}: {}",
                 dosiervojo.display(),
@@ -92,7 +92,7 @@ fn enmeti_el_ĵsono(
 ) {
     let enhavo = fs::read_to_string(dosiervojo).unwrap();
     let enhavo = forigi_bom(enhavo);
-    let valoro: Value = serde_yaml::from_str(&enhavo).unwrap();
+    let valoro: Value = yaml_serde::from_str(&enhavo).unwrap();
     let radiko = match valoro {
         Value::Mapping(mapo) => mapo,
         _ => panic!("Nevalida JSON-radiko en {}", dosiervojo.display()),
@@ -126,7 +126,7 @@ fn enmeti_el_ĵsono(
     }
 }
 
-fn legi_vortojn(mapo: &serde_yaml::Mapping, lingvo: &str) -> Vec<String> {
+fn legi_vortojn(mapo: &yaml_serde::Mapping, lingvo: &str) -> Vec<String> {
     let mut rezultoj = Vec::new();
     let Some(Value::Sequence(vortoj)) = mapo.get(lingvo) else {
         return rezultoj;

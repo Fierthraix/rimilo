@@ -1,6 +1,6 @@
 [package]
 name = "rimilo"
-version = "0.2.9"
+version = "0.2.10"
 edition = "2024"
 description = "Jam Alia Vort{ar,il}o por trci rimvortojn."
 license = "MIT"
@@ -17,4 +17,4 @@ phf = "0.14.0"
 
 [build-dependencies]
 phf_codegen = "0.14.0"
-serde_yaml = "0.9.34"
+yaml_serde = "0.10.7"
