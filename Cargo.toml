@@ -1,6 +1,6 @@
 [package]
 name = "rimilo"
-version = "0.2.8"
+version = "0.2.9"
 edition = "2024"
 description = "Jam Alia Vort{ar,il}o por trci rimvortojn."
 license = "MIT"
@@ -11,10 +11,10 @@ repository = "https://github.com/Fierthraix/rimilo"
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-structopt = "0.3"
-regex = "1.12"
-phf = "0.13"
+structopt = "0.3.26"
+regex = "1.13.2"
+phf = "0.14.0"
 
 [build-dependencies]
-phf_codegen = "0.13"
-serde_yaml = "0.9"
+phf_codegen = "0.14.0"
+serde_yaml = "0.9.34"
